@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "postinstall": "node scripts/copy-engine.js",
-    "test:openings": "node scripts/validate-openings.js"
+    "test:openings": "node scripts/validate-openings.js",
+    "test:traps": "node scripts/validate-traps.js"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
