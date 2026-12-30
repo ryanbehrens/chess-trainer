@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PlayTab from './tabs/PlayTab';
 import CoachTab from './tabs/CoachTab';
 import OpeningsTab from './tabs/OpeningsTab';
+import TrapsTab from './tabs/TrapsTab';
 import SquaresTab from './tabs/SquaresTab';
 import StyleTab from './tabs/StyleTab';
 import ProgressTab from './tabs/ProgressTab';
@@ -14,6 +15,7 @@ const TABS = [
   { id: 'play', label: '♟ Play vs Bot' },
   { id: 'coach', label: '🧠 Best-Move Coach' },
   { id: 'openings', label: '📖 Openings' },
+  { id: 'traps', label: '🪤 Traps' },
   { id: 'squares', label: '🎯 Squares' },
   { id: 'progress', label: '📈 My Progress' },
   { id: 'style', label: '🎨 Board Style' },
@@ -56,6 +58,7 @@ function PlayerApp({ profile, onSwitch }) {
           </div>
           <div className={tab === 'coach' ? 'tab-pane' : 'tab-pane off'}><CoachTab start={coachStart} active={tab === 'coach'} /></div>
           <div className={tab === 'openings' ? 'tab-pane' : 'tab-pane off'}><OpeningsTab active={tab === 'openings'} onContinueInCoach={(s, c) => sendToCoach(s, c, 'engine')} /></div>
+          <div className={tab === 'traps' ? 'tab-pane' : 'tab-pane off'}><TrapsTab active={tab === 'traps'} onContinueInCoach={(s, c) => sendToCoach(s, c, 'engine')} /></div>
           <div className={tab === 'squares' ? 'tab-pane' : 'tab-pane off'}><SquaresTab active={tab === 'squares'} /></div>
           {tab === 'progress' && <ProgressTab profile={profile} active onReview={setReviewId} />}
           {tab === 'style' && <StyleTab />}

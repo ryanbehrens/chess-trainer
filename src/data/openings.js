@@ -463,6 +463,50 @@ export const OPENINGS = [
     ],
   },
   {
+    id: 'stafford',
+    name: 'Stafford Gambit',
+    eco: 'C42',
+    side: 'black',
+    summary:
+      '1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6!? gives up a pawn for fast development and pressure on f2. Objectively dubious, but it is full of traps that catch players at every level. Lines marked "Trap" show what happens when White takes the bait.',
+    lines: [
+      {
+        name: 'Main line: 5.d3 Bc5 6.Be2 h5',
+        moves: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 c3 Bb6 a4 Ng4 d4 Qh4 g3 Qf6',
+        idea: 'After 4.Nxc6 dxc6 your bishops and queen come out fast. ...h5 supports ...Ng4 and keeps White from castling in comfort. Against careful play (c3, d4, a4) White is better, so keep pieces active and aim everything at f2.',
+      },
+      {
+        name: 'Trap: 6.Bg5?? (give up the queen, then mate)',
+        trap: true,
+        moves: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8 Bxf2+ Ke2 Bg4#',
+        idea: 'The famous one. 6.Bg5 pins the knight to your queen, but 6...Nxe4! ignores it. 7.Bxd8 Bxf2+ 8.Ke2 Bg4# is mate. If 7.dxe4, then 7...Qxg5 wins back the piece with a big lead in development.',
+      },
+      {
+        name: 'Trap: 5.Nc3 Bc5 6.Bc4?? (mate on h1)',
+        trap: true,
+        moves: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Bc4 Ng4 O-O Qh4 h3 Nxf2 Qf3 Nxh3+ Kh1 Nf2+ Kg1 Qh1#',
+        idea: 'After 6.Bc4 Ng4! castling walks into ...Qh4. 8.h3 Nxf2 and if 9.Qf3, then 9...Nxh3+ 10.Kh1 Nf2+ (double check) 11.Kg1 Qh1# is mate.',
+      },
+      {
+        name: 'Trap: 6.Be2 h5 7.O-O Ng4 8.h3? Qd6!',
+        trap: true,
+        moves: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 O-O Ng4 h3 Qd6 hxg4 hxg4 Re1 Qh2+ Kf1 Qh1#',
+        idea: 'Leave the knight on g4 hanging. 8...Qd6! aims at h2, and if 9.hxg4?? hxg4 your rook joins down the open h-file. ...Qh2 and ...Qh1 is mate.',
+      },
+      {
+        name: 'Trap: 5.e5 Ne4 6.d3? Bc5!',
+        trap: true,
+        moves: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 Bg4+ Kxf2 Qxd1',
+        idea: 'The knight on e4 is poisoned. 7.dxe4?? Bxf2+ 8.Ke2 Bg4+ wins White\'s queen. White should play 6.d4, or 7.Be3 after 6...Bc5.',
+      },
+      {
+        name: 'Declined: 4.Nf3 Nxe4',
+        moves: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Nxe4 Qe2 Qe7 d3 Nf6 Nc3 d6 Bg5 Qxe2+ Bxe2 Be6',
+        idea: 'If White retreats the knight, take back the e4 pawn. Meet 5.Qe2 with 5...Qe7, then trade queens for a quiet, equal game.',
+      },
+    ],
+  },
+  {
     id: 'e5-italian-black',
     name: '1...e5 vs Italian (Black)',
     eco: 'C50–C55',
@@ -650,6 +694,7 @@ export function lookupBook(history) {
   let best = null;
   const next = new Map(); // san -> [line names]
   for (const line of ALL_LINES) {
+    if (line.trap) continue; // trap lines contain deliberate blunders, so they aren't "book" for the Coach or Play tabs
     let n = 0;
     while (n < history.length && n < line.sans.length && line.sans[n] === history[n]) n++;
     if (n === history.length && n < line.sans.length) {
